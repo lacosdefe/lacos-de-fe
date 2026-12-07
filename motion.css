@@ -1,0 +1,20 @@
+/* Laços de Fé — progressive, accessible motion layer */
+:root{--motion-ease:cubic-bezier(.2,.75,.2,1)}
+.hero-art{isolation:isolate;background:radial-gradient(ellipse at 30% 10%,#ffefd0,#dce6d2 65%,#b6cbb8);border:1px solid #fff9e8;overflow:visible;perspective:1100px}
+.hero-art>img{position:relative;z-index:1;box-shadow:0 22px 42px #203c302b;transform:translateZ(22px)}
+.motion-shelf{display:flex;justify-content:center;align-items:center;gap:0;position:relative;z-index:2;margin:-5% 0 -4%;perspective:850px;pointer-events:none;transform:translateZ(40px)}
+.motion-book{position:relative;width:31%;aspect-ratio: .73;transform-style:preserve-3d;transform:translateY(var(--lift,0px)) rotateY(var(--angle,0deg)) rotateZ(var(--slant,0deg));filter:drop-shadow(0 14px 12px #162e2940);transition:transform .65s var(--motion-ease)}
+.motion-book:nth-child(1){--angle:22deg;--slant:-9deg;--lift:12px;z-index:1}.motion-book:nth-child(2){--angle:-7deg;--slant:0deg;--lift:-12px;z-index:3}.motion-book:nth-child(3){--angle:-25deg;--slant:9deg;--lift:13px;z-index:2}
+.hero-art .motion-book img{width:100%;height:100%;object-fit:contain;border-radius:3px;transform:translateZ(6px)}
+.motion-book:after{content:'';position:absolute;right:0;top:7%;height:86%;width:10px;background:repeating-linear-gradient(90deg,#e4d9bf 0 1px,#fff9e8 1px 3px);transform-origin:right;transform:rotateY(-90deg);border-radius:0 2px 2px 0}
+.product{perspective:850px;isolation:isolate}.cover{position:relative;isolation:isolate;perspective:700px;overflow:hidden}.cover img{position:relative;z-index:1;transition:transform .55s var(--motion-ease),filter .55s var(--motion-ease)}
+.motion-shine{position:absolute;inset:0;z-index:2;border-radius:inherit;background:radial-gradient(ellipse at var(--mx,50%) var(--my,50%),#fff9e6a8,transparent 55%);opacity:0;pointer-events:none;transition:opacity .35s;mix-blend-mode:screen}.motion-active>.motion-shine{opacity:.65}
+.motion-tilt{transform-style:preserve-3d;transition:transform .55s var(--motion-ease),box-shadow .55s var(--motion-ease)}
+.motion-tilt.motion-active{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px);transition:transform .12s ease-out;will-change:transform;box-shadow:0 24px 55px #19382c25}
+.cover.motion-active img{transform:translate3d(var(--dx,0px),var(--dy,0px),32px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) scale(1.045);filter:drop-shadow(10px 20px 12px #19382c40);transition:transform .15s ease-out}
+.motion-active .motion-shelf{transform:translate3d(var(--dx,0px),var(--dy,0px),40px);transition:transform .15s ease-out}.motion-shelf{transition:transform .6s var(--motion-ease)}
+.motion-progress{position:fixed;z-index:30;top:0;left:0;right:0;height:3px;background:#c4a36b;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.btn{position:relative;isolation:isolate;overflow:hidden}.btn:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff38,transparent 65%);opacity:0;transition:opacity .25s}.btn:hover:after{opacity:1}.btn:active{transform:scale(.98)}
+.motion-in{animation:motion-enter .85s var(--motion-ease) both;animation-delay:var(--delay,0ms)}@keyframes motion-enter{from{opacity:.15;translate:0 24px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+@media(max-width:760px){.hero-art{padding:15px;margin-bottom:15px!important}.motion-shelf{margin:-3% 0 0}.motion-book{width:27%}}
+@media(prefers-reduced-motion:reduce){.motion-tilt,.motion-tilt.motion-active,.cover.motion-active img,.motion-active .motion-shelf{transform:none!important}.motion-in{animation:none!important}.motion-shine,.motion-progress{display:none!important}}
